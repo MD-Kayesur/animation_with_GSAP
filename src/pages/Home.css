@@ -7,7 +7,7 @@
 }
 
 .landing-hero-wrapper {
-  min-height: calc(100vh - 68px);
+  min-height: calc(100svh - 65px);
   display: flex;
   flex-direction: column;
 }
@@ -15,12 +15,12 @@
 .landing-hero-inner {
   margin: 0 auto;
   display: flex;
-  min-height: calc(100vh - 68px);
+  min-height: calc(100svh - 65px);
   width: 100%;
   max-width: 72rem;
   flex-direction: column;
   justify-content: space-between;
-  padding: 2rem 1.5rem;
+  padding: 1.5rem 1.25rem;
   box-sizing: border-box;
 }
 
@@ -50,6 +50,7 @@
   border-radius: 9999px;
   background-color: #e879f9;
   box-shadow: 0 0 12px rgba(232, 121, 249, 0.9);
+  flex-shrink: 0;
 }
 
 .landing-brand-name {
@@ -66,8 +67,15 @@
   max-width: 48rem;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1.5rem;
-  padding: 3.5rem 0;
+  gap: 1.25rem;
+  padding: 2rem 0;
+}
+
+@media (min-width: 640px) {
+  .landing-hero-main {
+    gap: 1.5rem;
+    padding: 3.5rem 0;
+  }
 }
 
 .landing-badge {
@@ -78,42 +86,30 @@
   border: 1px solid rgba(255, 255, 255, 0.15);
   background: rgba(255, 255, 255, 0.06);
   padding: 0.375rem 0.875rem;
-  font-size: 0.75rem;
+  font-size: clamp(0.7rem, 2.5vw, 0.75rem);
   font-weight: 500;
   letter-spacing: 0.025em;
   color: #e5e5e5;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  max-width: 100%;
 }
 
 .landing-hero-title {
   margin: 0;
-  font-size: 2.35rem;
-  line-height: 1.1;
+  font-size: clamp(2rem, 6vw, 3.75rem);
+  line-height: 1.08;
   font-weight: 600;
   letter-spacing: -0.025em;
   color: #ffffff;
 }
 
-@media (min-width: 640px) {
-  .landing-hero-title {
-    font-size: 3.75rem;
-    line-height: 1.08;
-  }
-}
-
 .landing-hero-description {
   margin: 0;
   max-width: 36rem;
-  font-size: 1rem;
+  font-size: clamp(0.95rem, 2.5vw, 1.125rem);
   line-height: 1.65;
   color: #d4d4d4;
-}
-
-@media (min-width: 640px) {
-  .landing-hero-description {
-    font-size: 1.125rem;
-  }
 }
 
 .landing-cta-row {

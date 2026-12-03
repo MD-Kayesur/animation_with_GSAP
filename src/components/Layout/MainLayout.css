@@ -1,9 +1,10 @@
 .layout-wrapper {
   display: flex;
   flex-direction: column;
-  min-height: screen;
+  min-height: 100svh;
   width: 100%;
   flex-grow: 1;
+  overflow-x: clip;
 }
 
 .main-content {
