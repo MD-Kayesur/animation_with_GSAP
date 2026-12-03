@@ -111,21 +111,26 @@
   font-size: 0.9em;
 }
 
-/* ── Responsive: center boxes on narrow screens ── */
+/* ── Responsive: keep all boxes cleanly inside narrow viewports ── */
 @media (max-width: 1024px) {
   .parallax-info {
     padding: 40px 24px 32px;
+  }
+
+  .info-title {
+    font-size: clamp(1.5rem, 4vw, 2rem);
   }
 }
 
 @media (max-width: 768px) {
   .smoother-parallax-container .box {
-    width: 80px;
-    font-size: 1.1rem;
+    width: clamp(58px, 18vw, 84px);
+    font-size: clamp(0.9rem, 3vw, 1.1rem);
+    border-radius: 14px;
   }
 
-  .smoother-parallax-container .box-ref { left: 2%; }
-  .smoother-parallax-container .box-a   { left: calc(2% + 100px); }
-  .smoother-parallax-container .box-b   { left: calc(2% + 200px); }
-  .smoother-parallax-container .box-c   { left: calc(2% + 300px); }
+  .smoother-parallax-container .box-ref { left: 4%; }
+  .smoother-parallax-container .box-a   { left: 28%; }
+  .smoother-parallax-container .box-b   { left: 52%; }
+  .smoother-parallax-container .box-c   { left: 76%; }
 }

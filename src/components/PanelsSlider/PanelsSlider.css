@@ -7,21 +7,23 @@
   display: flex;
   flex-wrap: nowrap;
   width: 300vw; /* 3 panels, each 100vw */
-  height: 100vh;
+  height: 100svh;
+  min-height: 460px;
   overflow: hidden;
   box-sizing: border-box;
 }
 
 .panel {
   width: 100vw;
-  height: 100vh;
+  height: 100svh;
+  min-height: 460px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
   color: #ffffff;
-  padding: 2rem;
+  padding: 2rem 1.25rem;
   box-sizing: border-box;
   position: relative;
 }
@@ -41,32 +43,22 @@
 
 .panel-title {
   font-family: var(--sans);
-  font-size: 3.5rem;
+  font-size: clamp(2rem, 8vw, 5rem);
+  line-height: 1.1;
   font-weight: 900;
   letter-spacing: -0.05em;
   margin: 0 0 1rem;
   text-transform: uppercase;
+  word-break: break-word;
   filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.15));
-}
-
-@media (min-width: 768px) {
-  .panel-title {
-    font-size: 5rem;
-  }
 }
 
 .panel-desc {
   font-family: var(--sans);
-  font-size: 1.25rem;
+  font-size: clamp(1rem, 3vw, 1.5rem);
   font-weight: 300;
   max-width: 600px;
   color: rgba(255, 255, 255, 0.9);
   line-height: 1.5;
   margin: 0;
-}
-
-@media (min-width: 768px) {
-  .panel-desc {
-    font-size: 1.5rem;
-  }
 }
