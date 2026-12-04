@@ -1,0 +1,847 @@
+.manto-root {
+  min-height: calc(100svh - 65px);
+  width: 100%;
+  background: #f4f2ee;
+  color: #111111;
+  text-align: left;
+  font-family: var(--sans);
+}
+
+@media (min-width: 768px) {
+  .manto-root {
+    cursor: none;
+  }
+
+  .manto-root button,
+  .manto-root a {
+    cursor: none !important;
+  }
+}
+
+.manto-red-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 980;
+  pointer-events: none;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  box-shadow: 0 6px 18px rgba(220, 38, 38, 0.35);
+}
+
+@media (min-width: 768px) {
+  .manto-red-cursor {
+    display: flex;
+  }
+}
+
+/* Sub-header bar */
+.manto-header {
+  position: sticky;
+  top: 65px;
+  z-index: 40;
+  border-bottom: 1px solid #dedad2;
+  background: rgba(244, 242, 238, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.manto-header-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  height: 58px;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+.manto-wordmark {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #111111;
+}
+
+.manto-subnav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.manto-subnav a {
+  text-decoration: none;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #4a4741;
+  transition: color 0.2s;
+}
+
+.manto-subnav a:hover {
+  color: #111111;
+}
+
+.manto-bag-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  border: 1px solid #111111;
+  background: #111111;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.manto-bag-btn:hover {
+  background: #dc2626;
+  border-color: #dc2626;
+}
+
+.manto-bag-count {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 9999px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* SECTION 1: Lookbook */
+.manto-lookbook {
+  max-width: 1440px;
+  margin: 0 auto;
+  min-height: calc(100svh - 124px);
+  display: grid;
+  grid-template-columns: 1fr;
+  border-bottom: 1px solid #dedad2;
+}
+
+@media (min-width: 1024px) {
+  .manto-lookbook {
+    grid-template-columns: 7fr 5fr;
+  }
+}
+
+.manto-carousel-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 440px;
+  padding: 28px 24px;
+  background: #efece6;
+  border-bottom: 1px solid #dedad2;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+@media (min-width: 1024px) {
+  .manto-carousel-col {
+    border-bottom: none;
+    border-right: 1px solid #dedad2;
+    padding: 36px 40px;
+  }
+}
+
+.manto-carousel-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #6b675e;
+}
+
+.manto-stage {
+  position: relative;
+  margin: auto 0;
+  height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .manto-stage {
+    height: 430px;
+  }
+}
+
+.manto-side-model {
+  position: absolute;
+  width: 175px;
+  height: 265px;
+  border-radius: 12px;
+  border: 1px solid #dfdad0;
+  background: #f4f2ee;
+  padding: 0;
+  overflow: hidden;
+  filter: blur(1.5px);
+  cursor: pointer;
+}
+
+@media (min-width: 640px) {
+  .manto-side-model {
+    width: 225px;
+    height: 345px;
+  }
+}
+
+.manto-active-model {
+  position: relative;
+  z-index: 10;
+  width: 220px;
+  height: 330px;
+  border-radius: 16px;
+  border: 1px solid #d4cfc5;
+  background: #f4f2ee;
+  overflow: hidden;
+  box-shadow: 0 28px 50px rgba(17, 17, 17, 0.16);
+  user-select: none;
+}
+
+@media (min-width: 640px) {
+  .manto-active-model {
+    width: 290px;
+    height: 430px;
+  }
+}
+
+.manto-model-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.manto-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.manto-arrow-group {
+  display: flex;
+  gap: 8px;
+}
+
+.manto-arrow-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  border: 1px solid #cfcac0;
+  background: #f4f2ee;
+  color: #111111;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.manto-arrow-btn:hover {
+  border-color: #111111;
+  background: #111111;
+  color: #ffffff;
+}
+
+.manto-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.manto-dot {
+  height: 6px;
+  width: 8px;
+  border-radius: 9999px;
+  border: none;
+  background: #c8c3b8;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.manto-dot.is-active {
+  width: 28px;
+  background: #dc2626;
+}
+
+/* Right Column: THE LOOK */
+.manto-look-details {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px 24px;
+  background: #f4f2ee;
+  box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  .manto-look-details {
+    padding: 36px 40px;
+  }
+}
+
+.manto-look-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  border-bottom: 1px solid #dedad2;
+  padding-bottom: 16px;
+}
+
+.manto-eyebrow {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #6b675e;
+}
+
+.manto-look-title {
+  margin: 4px 0 0;
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #111111;
+}
+
+.manto-look-sub {
+  font-size: 0.78rem;
+  color: #6b675e;
+}
+
+.manto-garment-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 640px) {
+  .manto-garment-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.manto-garment-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid #dedad2;
+  background: #faf8f4;
+  padding: 14px;
+  transition: border-color 0.2s;
+}
+
+.manto-garment-card:hover {
+  border-color: #111111;
+}
+
+.manto-garment-preview {
+  height: 176px;
+  background: #f1eee7;
+  padding: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.manto-garment-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.manto-garment-card:hover .manto-garment-img {
+  transform: scale(1.05);
+}
+
+.manto-garment-name {
+  margin: 12px 0 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.35;
+  min-height: 2.1rem;
+  color: #111111;
+}
+
+.manto-garment-price {
+  margin: 4px 0 0;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: #6b675e;
+}
+
+.manto-add-btn {
+  margin-top: 12px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #111111;
+  background: #111111;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.manto-add-btn:hover {
+  background: #dc2626;
+  border-color: #dc2626;
+}
+
+.manto-complete-wrap {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid #dedad2;
+}
+
+.manto-complete-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border: 1px solid #111111;
+  background: transparent;
+  color: #111111;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.manto-complete-btn:hover {
+  background: #111111;
+  color: #ffffff;
+}
+
+.manto-scroll-hint {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #7a756b;
+}
+
+/* SECTION 2: The Rail */
+.manto-rail-section {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+  min-height: calc(100svh - 65px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #eae7e0;
+  padding: 44px 20px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .manto-rail-section {
+    padding: 52px 40px;
+  }
+}
+
+.manto-rail-rod-wrap {
+  position: relative;
+  padding-top: 24px;
+}
+
+.manto-rail-rod {
+  position: relative;
+  z-index: 20;
+  height: 10px;
+  width: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #6b6862, #2b2926 55%, #111111);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+}
+
+.manto-rail-garments {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 0 28px;
+  margin-top: -6px;
+}
+
+.manto-rail-item {
+  flex: 1;
+  min-width: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  transform-origin: top center;
+}
+
+.manto-rail-item-art {
+  width: 100%;
+  height: 210px;
+  margin-top: -2px;
+  border-radius: 10px;
+  border: 1px solid #d4cfc5;
+  background: #f4f2ee;
+  overflow: hidden;
+  box-shadow: 0 14px 22px rgba(0, 0, 0, 0.14);
+}
+
+@media (min-width: 640px) {
+  .manto-rail-item-art {
+    height: 250px;
+  }
+}
+
+.manto-rail-item-label {
+  margin-top: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #4d4942;
+  opacity: 0;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.manto-rail-item:hover .manto-rail-item-label {
+  opacity: 1;
+}
+
+.manto-rail-footer {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #d4cfc5;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.manto-rail-heading {
+  margin: 0;
+  font-size: clamp(2.8rem, 7vw, 4.75rem);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: #111111;
+}
+
+.manto-rail-copy {
+  margin: 0;
+  max-width: 360px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #57534e;
+}
+
+/* Spotlight Modal */
+.manto-spotlight-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(234, 231, 224, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 16px;
+}
+
+.manto-spotlight-card {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  max-height: 90svh;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 28px;
+  border: 1px solid #d4cfc5;
+  background: #f4f2ee;
+  padding: 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2);
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .manto-spotlight-card {
+    grid-template-columns: 1fr 1fr;
+    padding: 40px;
+  }
+}
+
+.manto-spotlight-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  border: 1px solid #cfcac0;
+  background: transparent;
+  color: #111111;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.manto-spotlight-close:hover {
+  background: #111111;
+  color: #ffffff;
+}
+
+.manto-spotlight-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.manto-spotlight-rod {
+  width: 190px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #1f1e1c;
+}
+
+.manto-spotlight-garment {
+  width: 240px;
+  height: 310px;
+  margin-top: -2px;
+  border-radius: 12px;
+  border: 1px solid #d4cfc5;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 24px 34px rgba(0, 0, 0, 0.18);
+}
+
+.manto-spotlight-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.manto-spotlight-tag {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #dc2626;
+}
+
+.manto-spotlight-name {
+  margin: 4px 0 0;
+  font-size: 1.85rem;
+  font-weight: 600;
+  color: #111111;
+}
+
+.manto-spotlight-price {
+  margin: 6px 0 0;
+  font-family: var(--mono);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #111111;
+}
+
+.manto-spotlight-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #57534e;
+}
+
+.manto-size-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.manto-size-btn {
+  height: 40px;
+  min-width: 44px;
+  padding: 0 12px;
+  border: 1px solid #cfcac0;
+  background: transparent;
+  color: #111111;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.manto-size-btn.is-active {
+  border-color: #111111;
+  background: #111111;
+  color: #ffffff;
+}
+
+.manto-spotlight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.manto-primary-bag-btn {
+  flex: 1;
+  padding: 14px 20px;
+  border: none;
+  background: #111111;
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.manto-primary-bag-btn:hover {
+  background: #dc2626;
+}
+
+.manto-secondary-btn {
+  padding: 14px 18px;
+  border: 1px solid #cfcac0;
+  background: transparent;
+  color: #111111;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  cursor: pointer;
+}
+
+/* Two-Layer MANTO Bag Portal */
+.manto-bag-portal {
+  position: fixed;
+  inset: 0;
+  z-index: 850;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.manto-bag-layer {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Bag Drawer */
+.manto-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(4px);
+}
+
+.manto-drawer-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 920;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  background: #f4f2ee;
+  color: #111111;
+  border-left: 1px solid #dedad2;
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.22);
+}
+
+.manto-drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #dedad2;
+}
+
+.manto-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.manto-drawer-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border: 1px solid #dedad2;
+  background: #faf8f4;
+}
+
+.manto-drawer-thumb {
+  width: 56px;
+  height: 64px;
+  background: #efece6;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.manto-drawer-footer {
+  padding: 20px 24px;
+  border-top: 1px solid #dedad2;
+  background: #efece6;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
